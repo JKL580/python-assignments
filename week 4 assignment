@@ -1,0 +1,27 @@
+# File Read & Write Challenge with Error Handling
+
+# Ask the user for a filename
+filename = input("Enter the name of the file to read: ")
+
+try:
+    # Open and read the original file
+    with open(filename, "r") as infile:
+        content = infile.read()
+
+    # Modify the content (example: convert all text to uppercase)
+    modified_content = content.upper()
+
+    # Define the new filename
+    new_filename = "modified_" + filename
+
+    # Write the modified content to the new file
+    with open(new_filename, "w") as outfile:
+        outfile.write(modified_content)
+
+    print(f"Modified content has been written to '{new_filename}'.")
+
+except FileNotFoundError:
+    print(f"Error: The file '{filename}' does not exist.")
+
+except IOError:
+    print(f"Error: Cannot read or write the file '{filename}'.")
